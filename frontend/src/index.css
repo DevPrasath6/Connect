@@ -1,0 +1,580 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply transition-colors duration-300;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-white text-gray-900 overflow-x-hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    letter-spacing: 0px;
+  }
+
+  /* Scrollbar Styling - Instagram Style */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-white;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+  }
+}
+
+@layer components {
+  /* Instagram Style Buttons */
+  .btn-primary {
+    @apply px-6 py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-semibold text-sm transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-900 rounded-lg font-semibold text-sm transition-colors duration-200;
+  }
+
+  .btn-outline {
+    @apply px-6 py-2.5 border border-gray-300 hover:bg-gray-50 bg-white text-gray-900 rounded-lg font-semibold text-sm transition-all duration-200;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white border border-gray-200 rounded-lg p-4 transition-all duration-300 hover:border-gray-300;
+  }
+
+  .card-interactive {
+    @apply card hover:shadow-md cursor-pointer;
+  }
+
+  /* Input Fields - Professional */
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-md text-gray-900 dark:text-white text-sm placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-gray-400 dark:focus:border-gray-600 focus:shadow-sm transition-all duration-200;
+  }
+
+  /* Text Areas */
+  .textarea-field {
+    @apply input-field resize-none min-h-24;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-gray-200 dark:border-gray-800;
+  }
+
+  /* Text styles */
+  .text-body {
+    @apply text-gray-700 dark:text-gray-300 leading-relaxed;
+  }
+
+  .text-muted {
+    @apply text-gray-500 dark:text-gray-400 text-sm;
+  }
+
+  .text-label {
+    @apply text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wide;
+  }
+
+  /* Professional Headers */
+  .heading-1 {
+    @apply text-3xl md:text-4xl font-bold text-gray-900 dark:text-white leading-tight;
+  }
+
+  .heading-2 {
+    @apply text-2xl md:text-3xl font-bold text-gray-900 dark:text-white leading-snug;
+  }
+
+  .heading-3 {
+    @apply text-xl md:text-2xl font-semibold text-gray-900 dark:text-white leading-snug;
+  }
+
+  .heading-4 {
+    @apply text-lg font-semibold text-gray-900 dark:text-white;
+  }
+
+  .heading-5 {
+    @apply text-base font-semibold text-gray-900 dark:text-white;
+  }
+
+  /* Subtitle styles */
+  .subtitle-primary {
+    @apply text-base text-gray-700 dark:text-gray-300 font-medium;
+  }
+
+  .subtitle-secondary {
+    @apply text-sm text-gray-600 dark:text-gray-400 font-normal;
+  }
+
+  .subtitle-tertiary {
+    @apply text-xs text-gray-500 dark:text-gray-500 font-normal;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Professional shadows */
+  .shadow-minimal {
+    @apply shadow-sm;
+  }
+
+  .shadow-hover {
+    @apply hover:shadow-md transition-shadow duration-300;
+  }
+
+  /* Subtle animations */
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .slide-in-bottom {
+    animation: slideInBottom 0.3s ease-out;
+  }
+
+  /* Spacing utilities */
+  .spacing-section {
+    @apply py-8 md:py-12 px-4 md:px-8;
+  }
+
+  .spacing-card {
+    @apply p-4 md:p-5 lg:p-6;
+  }
+
+  .spacing-compact {
+    @apply py-4 md:py-6 px-4 md:px-6;
+  }
+
+  .spacing-loose {
+    @apply py-8 md:py-12 px-6 md:px-8;
+  }
+
+  /* Container utilities */
+  .container-max {
+    @apply max-w-4xl mx-auto;
+  }
+
+  .container-md {
+    @apply max-w-2xl mx-auto;
+  }
+
+  .container-sm {
+    @apply max-w-lg mx-auto;
+  }
+
+  /* Layout utilities */
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+
+  .flex-column {
+    @apply flex flex-col;
+  }
+
+  /* Border utilities */
+  .border-subtle {
+    @apply border border-gray-200 dark:border-gray-800;
+  }
+
+  .border-subtle-hover {
+    @apply border-subtle hover:border-gray-300 dark:hover:border-gray-700 transition-colors;
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes floating-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(2deg);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+  }
+}
+
+@keyframes revealText {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes blurIn {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 1000px 100%;
+}
+
+.animate-reveal {
+  animation: revealText 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+.animate-rotate-in {
+  animation: rotateIn 0.5s ease-out;
+}
+
+.animate-blur-in {
+  animation: blurIn 0.6s ease-out;
+}
+
+/* Parallax effect support */
+.parallax-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Scroll reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover zoom effect */
+.hover-zoom {
+  transition: transform 0.3s ease-out;
+}
+
+.hover-zoom:hover {
+  transform: scale(1.05);
+}
+
+/* Gradient border animation */
+@keyframes gradientBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-border {
+  background: linear-gradient(45deg, #0095f6, #8b5cf6, #0095f6);
+  background-size: 300% 300%;
+  animation: gradientBorder 3s ease infinite;
+  padding: 2px;
+  border-radius: 1rem;
+}
+
+/* Tilt effect on hover */
+.tilt-hover {
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.tilt-hover:hover {
+  transform: perspective(1200px) rotateY(5deg) rotateX(-5deg);
+}
+
+/* Backdrop blur with transition */
+.backdrop-blur-transition {
+  transition: backdrop-filter 0.3s ease-out, -webkit-backdrop-filter 0.3s ease-out;
+}
+
+/* Text shadow glow */
+.text-glow {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Image hover effect */
+.image-hover-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-hover-effect img {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.image-hover-effect:hover img {
+  transform: scale(1.1) rotate(1deg);
+  filter: brightness(1.1) saturate(1.2);
+}
+
+/* Smooth page transitions */
+.page-transition {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Advanced scroll animations */
+@keyframes staggerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-in {
+  animation: staggerIn 0.6s ease-out forwards;
+}
+
+/* Glow pulse animation */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5), 0 0 10px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.5);
+  }
+}
+
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Wave animation */
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.wave {
+  animation: wave 2s ease-in-out infinite;
+}
+
+/* Spotlight effect */
+@keyframes spotlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(59, 130, 246, 0);
+  }
+}
+
+.spotlight {
+  animation: spotlight 2s infinite;
+}
+
+/* Fade in up animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Smooth gradient transition */
+.gradient-transition {
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Enhanced hover effects */
+.card-hover {
+  @apply transition-all duration-300 hover:translate-y-[-4px] hover:shadow-xl;
+}
+
+/* Text shine effect */
+@keyframes shine {
+  0% {
+    background-position: -1000px;
+  }
+  100% {
+    background-position: 1000px;
+  }
+}
+
+.shine {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 1000px 100%;
+  animation: shine 3s infinite;
+}
+
+/* Bounce animation */
+@keyframes bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.bounce-soft {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+/* Expand animation */
+@keyframes expand {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-expand {
+  animation: expand 0.4s ease-out;
+}
